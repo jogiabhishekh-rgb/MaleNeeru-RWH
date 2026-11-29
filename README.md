@@ -116,23 +116,74 @@ MaleNeeru-RWH/
 
 ## Methodology and assumptions
 
-The core logic lives in `src/utils/calculator.ts`. In summary:
+All logic lives in [`src/utils/calculator.ts`](src/utils/calculator.ts) and is covered by unit tests (`npm test`). Constants (runoff coefficients, tariffs, monthly rainfall, area data) live in [`src/data/bengaluruData.ts`](src/data/bengaluruData.ts).
+
+### Harvest and demand
 
 ```
-Annual harvestable volume (L) = Catchment area (m²) × Annual rainfall (mm) × Runoff coefficient × Collection efficiency
+Annual harvest (L)  = Rainfall (mm) × Roof area (m²) × Runoff coefficient × 0.85 collection efficiency
+Annual demand (L)   = People × 45 L/person/day × 365
+Usable harvest (L)  = min( Annual harvest × 65% , Annual demand )
 ```
 
-| Parameter | Value used | Notes |
+| Parameter | Value | Notes |
 | --- | --- | --- |
-| Annual rainfall | ~970 mm | Bengaluru baseline |
-| Collection efficiency | 0.85 | Accounts for first-flush and losses |
-| Runoff coefficient | Varies by roof type | Concrete RCC, Mangalore tile, metal sheet |
-| Domestic non-drinking demand | 45 L/person/day | Used for the storage buffer |
-| Storage buffer | 15 days | Tank sized from demand over the buffer period |
-| Design storm | 25 mm | Used for sizing downpipes and recharge structures |
-| Tank aspect ratio | 1.5 : 1 | For dimensioning |
+| Annual rainfall | 970 mm | Default; user can override |
+| Collection efficiency | 0.85 | Covers first flush and losses |
+| Runoff coefficient | RCC 0.80 · Clay/Mangalore tile 0.75 · Metal sheet 0.90 · Asbestos/cement sheet 0.85 | By roof surface |
+| Non-drinking demand | 45 L/person/day | Default; user can override |
+| Share of harvest actually used | 65% | Default; user can override |
+| Design storm | 25 mm | Default; user can override |
 
-**Data sources:** ward stress scores, grievance counts and tariffs in `src/data/bengaluruData.ts` are illustrative planning values, not official statistics. Add citations here as you source them, for example IMD rainfall normals, BWSSB tariff orders and groundwater board reports.
+### Storage tank and structures
+
+- **Tank volume** = the smaller of (15 days of non-drinking demand) and (design-storm runoff volume), rounded to 0.5 m³, minimum 1 m³.
+- **Tank shape:** water depth 1.5 m (2.0 m above 10 m³), plan length : width = 1.5 : 1.
+- **Recharge structure** (first rule that applies):
+  1. Existing borewell **and** area stress index ≥ 50 → recharge well
+  2. Soil drains well **and** ≥ 50 sq ft open ground → recharge pit
+  3. Otherwise → storage tank with safe overflow
+- **Recharge volume** = 50% of the design-storm volume. Pits assume 0.35 void ratio and a 1.2 m dia × 3.0 m deep pit (3.39 m³). More than 4 pits switches to a trench (1.0 m × 1.5 m section).
+- **Downpipes:** one 100 mm downpipe per 50 m² of roof, minimum 1.
+
+### Cost model (indicative)
+
+| Item | Range |
+| --- | --- |
+| Storage tank | ₹9 – ₹16 per litre of capacity |
+| Recharge well | ₹30,000 – ₹70,000 |
+| Recharge pit | ₹4,000 – ₹8,000 per m³ of pit volume |
+| Safe overflow only | ₹3,000 – ₹7,000 |
+| Gutters, filter, plumbing | ₹6,000 – ₹12,000 + ₹80 – ₹160 per m² of roof |
+| Contingency | 10% |
+| Yearly upkeep | 2% (low) – 4% (high) of install cost, minimum ₹1,500 / ₹3,000 |
+
+### Payback scenarios
+
+| Scenario | Tariff factor | Share of harvest used | Install and upkeep cost used |
+| --- | --- | --- | --- |
+| Conservative | 0.6× | at most 50% | high end |
+| Base | 1.0× | 65% (or override) | midpoint |
+| Optimistic | 1.4× | at least 80% | low end |
+
+Simple payback = install cost ÷ (yearly saving − yearly upkeep). If the net saving is zero or negative, payback is shown as "never". A tanker load is assumed to be 12,000 L. The model uses constant prices and does not discount or escalate tariffs. It values only the water saved, not the benefit of groundwater recharge or flood reduction, so for people on cheap piped or borewell water the payback can be very long.
+
+### Compliance indicator
+
+- Plot ≥ 2,400 sq ft → "Likely required"
+- Plot ≥ 1,200 sq ft **and** built 2021 or later → "Likely required"
+- Otherwise → "Recommended / check"
+- Dual-piping note is shown for apartments and non-residential buildings, or roof area ≥ 10,000 sq ft.
+
+These thresholds are **indicative**. Verify them against the current BWSSB / municipal bylaws before relying on them.
+
+### Area data and monthly profile
+
+- The monthly profile scales a typical Bengaluru rainfall pattern (951 mm total) to the chosen annual rainfall.
+- Area priority score = 0.6 × stress index + 8 × open reports (capped at 5), max 100.
+- Area-level potential harvest assumes 80 m² roofs, 970 mm rainfall, runoff 0.80 and efficiency 0.85.
+
+**Data sources:** ward stress scores, grievance counts and tariffs in `src/data/bengaluruData.ts` are illustrative planning values, not official statistics. Add citations here as you source them (IMD rainfall normals, BWSSB tariff orders, groundwater board reports).
 
 ---
 
@@ -151,7 +202,7 @@ Results are **estimates for planning and education only**. They are not a substi
 
 ## Roadmap
 
-- [ ] Unit tests for the calculation engine
+- [x] Unit tests for the calculation engine
 - [ ] CI workflow (lint and build on every push)
 - [ ] Source citations for all datasets
 - [ ] Persistent storage for the community tracker
