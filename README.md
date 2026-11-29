@@ -1,129 +1,169 @@
 # Male Neeru (ಮಳೆ ನೀರು) — Bengaluru Rainwater Harvesting Planner
 
-> **Decentralized Rainwater Harvesting, Borewell Recharge & Water Scarcity Resilience Engine for Namma Bengaluru.**
+> Rainwater harvesting sizing, cost payback and water-stress insights for Namma Bengaluru.
 
-**Male Neeru** (Kannada for *Rainwater*) is an interactive engineering and civic platform built to help Bengaluru residents, apartment complexes, and institutions mitigate groundwater depletion, size rainwater harvesting (RWH) systems, and maintain municipal compliance.
+**Live demo:** https://male-neeru-rwh.vercel.app/
 
----
+**Male Neeru** (Kannada for *rainwater*) is an interactive web app that helps Bengaluru residents, apartment complexes and institutions size a rainwater harvesting (RWH) system, estimate its cost and payback, and understand local water stress.
 
-## 🌟 Key Capabilities
-
-### 1. 📐 Rooftop Harvesting & Sizing Engine
-
-* **Custom Property Sizing:** Supports all 17 Bengaluru wards, plot dimensions (e.g., 60×40 ft, 30×40 ft), catchment surface runoff coefficients (Concrete RCC, Mangalore Tile, Metal Sheet), soil permeability, and occupancy.
-* **Hydrological Calculation Engine:** Uses Bengaluru’s 970 mm rainfall baseline, 0.85 collection efficiency, 15-day domestic non-drinking buffering (45 L/person/day), and a 25 mm design storm threshold.
-* **Structural Engineering Sizing:** Automatically calculates storage tank dimensions ($1.5 : 1$ aspect ratio), downpipe counts, and aquifer recharge structures (borewell casing injection vs. percolation pit/trench).
-* **BWSSB Compliance Check:** Automated verification against the 2,400 sq ft mandate, post-2021 1,200 sq ft bylaws, and 10,000 sq ft dual-piping mandates.
-
-### 2. 💰 Cost & Payback Scenarios
-
-* **3 Financial Trajectories:** Conservative (0.6× tariff, 50% harvest cap), Base (1.0× tariff), and Optimistic (1.4× tariff, 80% utilization).
-* **Benchmark Pricing:** Compare savings against Private Tanker (₹0.12/L), BWSSB Piped Water (₹0.04/L), or Own Borewell Pumping (₹0.01/L).
-* **Interactive 10-Year ROI:** Visual SVG break-even chart and cash-flow timeline detailing annual tanker loads averted.
-
-### 3. 🗺️ 17-Ward Water Stress Map
-
-* Spatial analysis across high-stress peripheral corridors (*Whitefield, Bellandur, Electronic City, Yelahanka*) and central wards.
-* View layers for **Groundwater Stress (0–100)**, **Cauvery Water Coverage**, **Open Citizen Grievances**, and **Action Priority Score**.
-
-### 4. 🌧️ Monsoon Catchment Profile
-
-* Visual monthly harvest profile based on Bengaluru's bimodal rain pattern (Jan: 2 mm to Sep: 195 mm / Oct: 180 mm).
-
-### 5. 🛠️ Citizen Water Grievance Hub & Community Tracker
-
-* Report waterlogging, overflowing Rajakaluves, damaged RWH pits, or drying borewells with direct department routing (**BWSSB, BBMP Stormwater Drains, KGWDA**).
-* Community tracker to log local installations, track citywide harvest totals, and calculate diesel tanker trips saved.
+<!-- Add 2-3 screenshots or a short GIF here, e.g.
+![Plan tab](docs/screenshots/plan.png)
+-->
 
 ---
 
-## 🛠️ Tech Stack
+## Features
 
-* **Frontend:** React 18, TypeScript
-* **Styling:** Tailwind CSS, Lucide React Icons
-* **Build Tool:** Vite
-* **State & Calculations:** Custom hydrological engine (`src/utils/calculator.ts`)
+### 1. Rooftop harvesting and sizing engine
+- Inputs: ward, plot dimensions (e.g. 60×40 ft, 30×40 ft), roof type (Concrete RCC, Mangalore tile, metal sheet), soil permeability and occupancy.
+- Hydrological calculation using Bengaluru's ~970 mm annual rainfall baseline, 0.85 collection efficiency, a 15-day domestic non-drinking buffer (45 L/person/day) and a 25 mm design storm.
+- Structural sizing: storage tank dimensions (1.5 : 1 aspect ratio), downpipe count, and recharge structure (borewell injection vs. percolation pit/trench).
+- Indicative compliance check against BWSSB rainwater harvesting rules (see [Disclaimer](#disclaimer)).
+
+### 2. Cost and payback scenarios
+- Three trajectories: Conservative (0.6× tariff, 50% harvest cap), Base (1.0× tariff) and Optimistic (1.4× tariff, 80% utilisation).
+- Compare savings against private tanker water (₹0.12/L), BWSSB piped water (₹0.04/L) or own borewell pumping (₹0.01/L).
+- 10-year ROI chart with break-even point and annual tanker loads averted.
+
+### 3. Water-stress map
+- 17 representative Bengaluru wards/areas, including high-stress peripheral corridors such as Whitefield, Bellandur, Electronic City and Yelahanka.
+- Layers: groundwater stress (0–100), Cauvery water coverage, open citizen grievances and action priority score.
+
+### 4. Monsoon catchment profile
+- Monthly harvest profile based on Bengaluru's bimodal rainfall (from ~2 mm in January to ~195 mm in September and ~180 mm in October).
+
+### 5. Citizen grievance hub and community tracker
+- Report waterlogging, overflowing stormwater drains, damaged RWH pits or drying borewells, routed to the relevant department.
+- Log local installations and view citywide harvest totals and tanker trips saved.
+
+### 6. Exportable summary
+- Printable engineering summary of the plan from the export modal.
 
 ---
 
-## 🚀 Getting Started
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | React 19, TypeScript |
+| Styling | Tailwind CSS 4, Lucide React icons |
+| Build tool | Vite |
+| Calculations | Custom engine in `src/utils/calculator.ts` |
+| Hosting | Vercel |
+
+---
+
+## Getting started
 
 ### Prerequisites
+- [Node.js](https://nodejs.org/) v18 or higher
+- npm
 
-Make sure you have **Node.js** (v18 or higher) and **npm** installed.
+### Install and run
 
-### Installation
-
-1. **Clone the repository**
 ```bash
 git clone https://github.com/jogiabhishekh-rgb/MaleNeeru-RWH.git
 cd MaleNeeru-RWH
-
-```
-
-
-2. **Install dependencies**
-```bash
 npm install
-
-```
-
-
-3. **Start the development server**
-```bash
 npm run dev
-
 ```
 
+The dev server starts at `http://localhost:3000`.
 
-4. **Build for production**
-```bash
-npm run build
+### Other scripts
 
-```
-
-
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Type-check with `tsc --noEmit` |
 
 ---
 
-## 📂 Project Structure
+## Project structure
 
-```text
+```
 MaleNeeru-RWH/
 ├── src/
 │   ├── components/
-│   │   ├── Header.tsx                 # App Navigation & Helplines
-│   │   ├── PlanTab.tsx                # RWH Calculator & Property Inputs
-│   │   ├── CostScenariosTab.tsx       # ROI & Payback Financial Engine
-│   │   ├── StressMapTab.tsx           # 17-Ward Water-Stress Map
-│   │   ├── MonthlyHarvestTab.tsx      # Monsoon Rainfall Distribution
-│   │   ├── CommunityImpactTab.tsx     # Citizen Installation Registry
-│   │   ├── CitizenReportTab.tsx       # Grievance Reporting Hub
-│   │   ├── ArchitectureVisualizer.tsx # Cross-Section Structural Diagram
-│   │   └── ExportSummaryModal.tsx     # Printable Engineering Dossier
+│   │   ├── Header.tsx                 # Navigation and helplines
+│   │   ├── PlanTab.tsx                # RWH calculator and property inputs
+│   │   ├── CostScenariosTab.tsx       # ROI and payback scenarios
+│   │   ├── StressMapTab.tsx           # Ward water-stress map
+│   │   ├── MonthlyHarvestTab.tsx      # Monsoon rainfall distribution
+│   │   ├── CommunityImpactTab.tsx     # Citizen installation registry
+│   │   ├── CitizenReportTab.tsx       # Grievance reporting hub
+│   │   ├── ArchitectureVisualizer.tsx # Cross-section structural diagram
+│   │   └── ExportSummaryModal.tsx     # Printable engineering summary
 │   ├── data/
-│   │   └── bengaluruData.ts           # Ward Stress Data & Monthly Rain Baselines
+│   │   └── bengaluruData.ts           # Ward stress data and monthly rain baselines
 │   ├── utils/
-│   │   └── calculator.ts              # Hydrological & Structural Sizing Logic
+│   │   └── calculator.ts              # Hydrological and structural sizing logic
 │   ├── types/
-│   │   └── rwh.ts                     # TypeScript Interfaces
-│   ├── App.tsx                        # Main Layout & Tab Router
-│   └── main.tsx                       # Entry Point
+│   │   └── rwh.ts                     # TypeScript interfaces
+│   ├── App.tsx                        # Main layout and tab router
+│   └── main.tsx                       # Entry point
 ├── index.html
+├── metadata.json
 ├── package.json
-└── vite.config.ts
-
+├── tsconfig.json
+├── vite.config.ts
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## 🏛️ Emergency Helplines (Bengaluru)
+## Methodology and assumptions
 
-* **BWSSB Water Supply & Sewage:** `1916`
-* **BBMP Control Room:** `1533`
+The core logic lives in `src/utils/calculator.ts`. In summary:
+
+```
+Annual harvestable volume (L) = Catchment area (m²) × Annual rainfall (mm) × Runoff coefficient × Collection efficiency
+```
+
+| Parameter | Value used | Notes |
+| --- | --- | --- |
+| Annual rainfall | ~970 mm | Bengaluru baseline |
+| Collection efficiency | 0.85 | Accounts for first-flush and losses |
+| Runoff coefficient | Varies by roof type | Concrete RCC, Mangalore tile, metal sheet |
+| Domestic non-drinking demand | 45 L/person/day | Used for the storage buffer |
+| Storage buffer | 15 days | Tank sized from demand over the buffer period |
+| Design storm | 25 mm | Used for sizing downpipes and recharge structures |
+| Tank aspect ratio | 1.5 : 1 | For dimensioning |
+
+**Data sources:** ward stress scores, grievance counts and tariffs in `src/data/bengaluruData.ts` are illustrative planning values, not official statistics. Add citations here as you source them, for example IMD rainfall normals, BWSSB tariff orders and groundwater board reports.
 
 ---
 
-## 📄 License
+## Disclaimer
 
-This project is open-source and available under the MIT License.
+Results are **estimates for planning and education only**. They are not a substitute for a site survey, a licensed engineer's design or official approval from BWSSB or the relevant municipal authority. Compliance checks reflect rules as understood when the app was built; always confirm against the current bylaws and notifications before acting. Helpline numbers and department names may change, so verify them before use.
+
+---
+
+## Helplines (Bengaluru)
+
+- **BWSSB (water supply and sewerage):** 1916
+- **Municipal control room:** check the current number on the official Greater Bengaluru Authority / BBMP website
+
+---
+
+## Roadmap
+
+- [ ] Unit tests for the calculation engine
+- [ ] CI workflow (lint and build on every push)
+- [ ] Source citations for all datasets
+- [ ] Persistent storage for the community tracker
+
+---
+
+## Contributing
+
+Issues and pull requests are welcome. For larger changes, please open an issue first to discuss what you would like to change.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
